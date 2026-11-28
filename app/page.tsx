@@ -260,7 +260,7 @@ function HeroSection({ lang }: { lang: Lang }) {
     <section id="top" className="min-h-svh flex flex-col items-center px-4 pt-20 pb-6 sm:px-6 sm:pt-24">
       <video
         aria-label={t.video}
-        className="aspect-square w-full max-w-[700px] rounded-2xl bg-[#101317] object-contain ring-1 ring-white/10 sm:aspect-video"
+        className="aspect-[3/4] w-full max-w-[296px] rounded-2xl object-contain ring-1 ring-white/10"
         controls
         playsInline
         preload="none"
