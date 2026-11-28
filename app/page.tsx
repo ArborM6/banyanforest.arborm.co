@@ -21,6 +21,7 @@ const i18n = {
     ],
     hero: {
       title: "獨木成林",
+      video: "獨木成林宣傳片",
       subtitle: "讓每一天都值得記錄",
       tagline: "願我們每個人都能成為更豐富的自己。",
       download: "iOS 下载",
@@ -100,6 +101,7 @@ const i18n = {
     ],
     hero: {
       title: "BanyanDay",
+      video: "BanyanDay promotional video",
       subtitle: "Make every day worth remembering",
       tagline: "May each of us become a richer self.",
       download: "iOS Download",
@@ -191,16 +193,6 @@ const staggerContainer = {
   },
 }
 
-// Breathing animation for sprout
-const breathe = {
-  scale: [1, 1.05, 1],
-  transition: {
-    duration: 4,
-    repeat: Infinity,
-    ease: "easeInOut" as const,
-  },
-}
-
 // Header Component (sticky top nav)
 function Header({ lang }: { lang: Lang }) {
   const t = i18n[lang]
@@ -265,81 +257,67 @@ function HeroSection({ lang }: { lang: Lang }) {
   const loginHref = "https://dmcl.arborm.co"
 
   return (
-    <section id="top" className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-16">
-      {/* App Icon */}
-      <motion.div animate={breathe} className="mb-12">
+    <section id="top" className="min-h-svh flex flex-col items-center px-4 pt-20 pb-6 sm:px-6 sm:pt-24">
+      <video
+        aria-label={t.video}
+        className="aspect-square w-full max-w-[700px] rounded-2xl bg-[#101317] object-contain ring-1 ring-white/10 sm:aspect-video"
+        controls
+        playsInline
+        preload="none"
+        poster="/videos/banyanday-promo.jpg"
+        src="/videos/banyanday-promo.mp4"
+      />
+
+      <div className="mt-8 w-full max-w-[24rem] sm:mt-10">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex items-start gap-3 sm:gap-4"
         >
           <Image
             src="/images/icon-1024.png"
-            alt="獨木成林"
-            width={160}
-            height={160}
-            className="w-32 h-32 md:w-40 md:h-40 rounded-[28px] shadow-lg"
+            alt=""
+            width={76}
+            height={76}
+            className="size-16 shrink-0 rounded-2xl shadow-lg sm:size-[76px]"
             priority
           />
+
+          <div className="space-y-1 text-left font-serif">
+            <h1 className="text-xl leading-tight font-semibold sm:text-2xl">{t.title}</h1>
+            <p className="text-lg leading-snug text-[#F5F2EC] sm:text-xl">{t.subtitle}</p>
+            <p className="text-base leading-relaxed text-foreground-muted">{t.tagline}</p>
+          </div>
         </motion.div>
-      </motion.div>
 
-      {/* Title */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-        className="font-serif text-4xl md:text-6xl tracking-wider mb-4 text-center text-balance"
-      >
-        {t.title}
-      </motion.h1>
-
-      {/* Subtitle */}
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        className="text-[rgba(245,242,236,0.8)] text-lg md:text-xl mb-4 text-center font-serif"
-      >
-        {t.subtitle}
-      </motion.p>
-
-      {/* Tagline */}
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        className="text-[rgba(245,242,236,0.5)] text-base md:text-lg mb-12 text-center font-serif"
-      >
-        {t.tagline}
-      </motion.p>
-
-      {/* Buttons */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.7 }}
-        className="flex flex-col sm:flex-row items-center justify-center gap-3"
-      >
-        <a
-          href="https://apps.apple.com/app/%E7%8D%A8%E6%9C%A8%E6%88%90%E6%9E%97/id6760972773"
-          className="w-[170px] px-6 py-3 bg-[#81C784] text-[#0C0C0E] rounded-[16px] font-sans text-sm font-medium hover:bg-[#9CCC9F] transition-colors duration-300 text-center inline-block"
+        {/* Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="mt-7 flex w-full max-w-[22rem] gap-3"
         >
-          {t.download}
-        </a>
-        <a
-          href={loginHref}
-          className="w-[170px] px-6 py-3 bg-[#E09088] text-[#0C0C0E] rounded-[16px] font-sans text-sm font-medium hover:bg-[#E89F97] transition-colors duration-300 text-center inline-block"
-        >
-          {t.login}
-        </a>
-      </motion.div>
+          <a
+            href="https://apps.apple.com/app/%E7%8D%A8%E6%9C%A8%E6%88%90%E6%9E%97/id6760972773"
+            className="flex-1 px-2 py-3 bg-[#81C784] text-[#0C0C0E] rounded-[16px] font-sans text-sm font-medium hover:bg-[#9CCC9F] transition-colors duration-300 text-center"
+          >
+            {t.download}
+          </a>
+          <a
+            href={loginHref}
+            className="flex-1 px-2 py-3 bg-[#E09088] text-[#0C0C0E] rounded-[16px] font-sans text-sm font-medium hover:bg-[#E89F97] transition-colors duration-300 text-center"
+          >
+            {t.login}
+          </a>
+        </motion.div>
+      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.8 }}
-        className="mt-5"
+        transition={{ duration: 0.6, delay: 0.25 }}
+        className="mt-4"
       >
         <Link
           href={`/pricing?lang=${lang}`}
@@ -351,10 +329,11 @@ function HeroSection({ lang }: { lang: Lang }) {
 
       {/* Scroll hint */}
       <motion.div
+        aria-hidden="true"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 1.2 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="mt-auto pt-8 motion-reduce:hidden"
       >
         <motion.span
           animate={{ y: [0, 8, 0] }}
