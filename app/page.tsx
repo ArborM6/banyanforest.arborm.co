@@ -260,7 +260,7 @@ function HeroSection({ lang }: { lang: Lang }) {
     <section id="top" className="min-h-svh flex flex-col items-center px-4 pt-20 pb-6 sm:px-6 sm:pt-24">
       <video
         aria-label={t.video}
-        className="aspect-[3/4] w-full max-w-[296px] rounded-2xl object-contain ring-1 ring-white/10"
+        className="aspect-[3/4] w-full max-w-[calc((100svh-7rem)*0.75)] rounded-2xl object-contain ring-1 ring-white/10 sm:max-w-[calc((100svh-8rem)*0.75)]"
         controls
         playsInline
         preload="none"
@@ -268,7 +268,7 @@ function HeroSection({ lang }: { lang: Lang }) {
         src="/videos/banyanday-promo.mp4"
       />
 
-      <div className="mt-8 w-full max-w-[24rem] sm:mt-10">
+      <div className="mt-10 w-full max-w-[24rem] sm:mt-14">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
