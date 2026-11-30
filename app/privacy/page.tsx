@@ -63,7 +63,7 @@ const content: Record<string, PrivacyContent> = {
           "如您對本隱私政策有任何疑問，請通過 hello@arborm.com 聯繫我們。",
       },
     ],
-    copyright: "© 2026 合肥阿博木科技有限公司 版權所有",
+    copyright: "© 2026 合肥阿博木科技有限責任公司 版權所有",
     backText: "返回首頁",
     langSwitch: "English",
   },

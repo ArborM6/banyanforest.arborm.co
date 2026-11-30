@@ -101,7 +101,7 @@ export const pricingContent = {
     privacy: "隱私政策",
     terms: "服務條款",
     refund: "退款政策",
-    copyright: "合肥阿博木科技有限公司 版權所有",
+    copyright: "合肥阿博木科技有限責任公司 版權所有",
   },
   en: {
     brand: "BanyanDay",

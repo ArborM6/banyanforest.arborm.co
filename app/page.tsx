@@ -86,7 +86,7 @@ const i18n = {
       privacy: "隱私政策",
       terms: "服務條款",
       refund: "退款政策",
-      copyright: "© {year} 合肥阿博木科技有限公司 版權所有",
+      copyright: "© {year} 合肥阿博木科技有限責任公司 版權所有",
     },
     langSwitch: "EN",
   },
@@ -995,7 +995,7 @@ function Footer({ lang }: { lang: Lang }) {
     lang === "zh" ? "讓每一天都值得記錄。" : "Make every day worth remembering."
   const connectLabel = lang === "zh" ? "聯繫" : "Connect"
   const companyName =
-    lang === "zh" ? "合肥阿博木科技有限公司" : "Hefei ArborM Technology Co., Ltd."
+    lang === "zh" ? "合肥阿博木科技有限責任公司" : "Hefei ArborM Technology Co., Ltd."
   const legalLabel = lang === "zh" ? "條款" : "Legal"
 
   return (
