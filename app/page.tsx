@@ -2,9 +2,9 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion"
 import { useSearchParams } from "next/navigation"
-import { Suspense, useEffect, useState, type ReactNode } from "react"
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react"
 import { Sun, Coffee, Moon, Mail, Signal, Wifi, BatteryFull } from "lucide-react"
 import { refundPolicyUrl } from "@/lib/subscription"
 
@@ -638,35 +638,90 @@ function ModeSection({ lang }: { lang: Lang }) {
   )
 }
 
-// Annual Rings Section
-function RingsSection({ lang }: { lang: Lang }) {
-  const t = i18n[lang].rings
-  const [ringCount, setRingCount] = useState(1)
+const RING_COLORS = ["#52895B", "#659A65", "#78AB71", "#8DBB81", "#A5CA94", "#BDD8A9"]
+const DAYS_PER_RING = 365
+const RING_GROWTH_MS = 900
+const RING_SEQUENCE_MS = RING_COLORS.length * RING_GROWTH_MS
+const RING_FADE_MS = 400
+const RING_LOOP_MS = RING_SEQUENCE_MS + 800 + RING_FADE_MS
+
+function AnimatedRings() {
+  const svgRef = useRef<SVGSVGElement>(null)
+  const isInView = useInView(svgRef, { amount: 0.25 })
+  const reduceMotion = useReducedMotion()
+  const [elapsed, setElapsed] = useState(0)
 
   useEffect(() => {
-    let frame = 0
-    let startedAt = performance.now()
-    const duration = 5200
-    const loopDuration = 6000
+    if (!isInView || reduceMotion) return
 
+    let frame: number
+    let startedAt: number | undefined
     const tick = (now: number) => {
-      const elapsed = (now - startedAt) % loopDuration
-      const progress = Math.min(elapsed / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3)
-
-      setRingCount(Math.max(1, Math.round(1 + eased * 364)))
-
-      if (elapsed + 16 >= loopDuration) {
-        startedAt = now
-      }
-
-      frame = window.requestAnimationFrame(tick)
+      startedAt ??= now
+      setElapsed((now - startedAt) % RING_LOOP_MS)
+      frame = requestAnimationFrame(tick)
     }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [isInView, reduceMotion])
 
-    frame = window.requestAnimationFrame(tick)
+  const time = reduceMotion ? RING_SEQUENCE_MS : elapsed
+  const progress = Math.min(time / RING_GROWTH_MS, RING_COLORS.length)
+  const day = Math.max(1, Math.floor(progress * DAYS_PER_RING))
+  const opacity = Math.min(1, (RING_LOOP_MS - time) / RING_FADE_MS)
 
-    return () => window.cancelAnimationFrame(frame)
-  }, [])
+  return (
+    <svg
+      ref={svgRef}
+      aria-hidden="true"
+      className="w-64 h-64 md:w-80 md:h-80"
+      viewBox="0 0 200 200"
+      fill="none"
+    >
+      <g opacity={opacity}>
+        {RING_COLORS.map((color, index) => {
+          const radius = 20 + index * 14
+          const ringProgress = Math.min(1, Math.max(0, progress - index))
+          const trackOpacity = index === 0 ? 1 : Math.min(1, ringProgress * 8)
+
+          return (
+            <g key={color} opacity={trackOpacity}>
+              <circle cx="100" cy="100" r={radius} stroke="rgba(245, 242, 236, 0.15)" />
+              {ringProgress > 0 && (
+                <circle
+                  cx="100"
+                  cy="100"
+                  r={radius}
+                  stroke={color}
+                  pathLength={1}
+                  strokeDasharray={ringProgress < 1 ? "1 1" : undefined}
+                  strokeDashoffset={1 - ringProgress}
+                  transform="rotate(-90 100 100)"
+                />
+              )}
+            </g>
+          )
+        })}
+        <text
+          x="100"
+          y="100"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill="#81C784"
+          fontSize={day >= 1000 ? 13 : 16}
+          fontFamily="var(--font-display), serif"
+          fontWeight="500"
+          style={{ filter: "drop-shadow(0 0 8px rgba(129, 199, 132, 0.4))", fontVariantNumeric: "tabular-nums" }}
+        >
+          {day}
+        </text>
+      </g>
+    </svg>
+  )
+}
+
+function RingsSection({ lang }: { lang: Lang }) {
+  const t = i18n[lang].rings
 
   return (
     <section id="rings" className="py-32 px-6 bg-[#161619] scroll-mt-16">
@@ -678,58 +733,8 @@ function RingsSection({ lang }: { lang: Lang }) {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
         >
-          {/* SVG Rings */}
           <motion.div variants={fadeInUp} transition={{ duration: 0.8 }} className="flex flex-col items-center justify-center">
-            <svg
-              className="w-64 h-64 md:w-80 md:h-80"
-              viewBox="0 0 200 200"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {[1, 2, 3, 4, 5, 6].map((ring, index) => {
-                const radius = 20 + index * 14
-                const appearAt = [0.04, 0.22, 0.4, 0.52, 0.64, 0.76][index]
-                return (
-                  <motion.circle
-                    key={ring}
-                    cx="100"
-                    cy="100"
-                    r={radius}
-                    stroke="rgba(245, 242, 236, 0.15)"
-                    strokeWidth={1}
-                    fill="none"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{
-                      pathLength: [0, 0, 1, 1, 0],
-                      opacity: [0, 0, 1, 1, 0],
-                    }}
-                    transition={{
-                      duration: 6,
-                      times: [0, appearAt, Math.min(appearAt + 0.12, 0.86), 0.88, 1],
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  />
-                )
-              })}
-              {/* Center "365" text */}
-              <motion.text
-                x="100"
-                y="100"
-                textAnchor="middle"
-                dominantBaseline="central"
-                fill="#81C784"
-                fontSize="16"
-                fontFamily="var(--font-display), serif"
-                fontWeight="500"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: [0, 1, 1, 0], scale: [0.8, 1, 1, 0.92] }}
-                transition={{ duration: 6, times: [0, 0.25, 0.88, 1], repeat: Infinity, ease: "easeInOut" }}
-                style={{ filter: "drop-shadow(0 0 8px rgba(129, 199, 132, 0.4))" }}
-              >
-                {ringCount}
-              </motion.text>
-            </svg>
+            <AnimatedRings />
             <div className="mt-6 text-center font-serif text-base leading-8 text-[rgba(245,242,236,0.7)]">
               {t.explanation.map((line) => <p key={line}>{line}</p>)}
             </div>
