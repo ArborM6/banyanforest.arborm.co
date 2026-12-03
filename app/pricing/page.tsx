@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, Droplets, Leaf, Mail, Sprout } from "lucide-react"
-import { annualSubscription, appStoreUrl, refundPolicyUrl, webAppUrl } from "@/lib/subscription"
+import { annualSubscription, appStoreUrl, refundPolicyUrl, webAppUrl, webSubscriptionUrl } from "@/lib/subscription"
 import { PricingArtworkSlideshow } from "./artwork-slideshow"
 import { pricingContent } from "./content"
 
@@ -149,6 +149,7 @@ export default async function PricingPage({ searchParams }: PageProps) {
                 <Sprout aria-hidden="true" strokeWidth={1.4} className="mb-6 size-7 text-[#81C784]" />
                 <p className="mb-3 text-[10px] tracking-[0.2em] text-[#A7D6A5]">{t.annual.eyebrow}</p>
                 <h3 className="text-2xl">{t.annual.title}</h3>
+                <p className="mt-1 text-[11px] tracking-wide text-[#A7D6A5]">{t.annual.productName}</p>
                 <p className="mt-3 min-h-12 text-sm leading-6 text-[#BEC8BD]">{t.annual.description}</p>
                 <div className="mt-5 flex min-h-14 flex-wrap items-baseline gap-2">
                   <p className="text-5xl font-medium tracking-tight">{price}</p>
@@ -164,12 +165,15 @@ export default async function PricingPage({ searchParams }: PageProps) {
                     </li>
                   ))}
                 </ul>
-                <p className="mb-4 text-xs leading-6 text-[#BEC8BD]">{t.annual.billingNote}</p>
-                <a href={webAppUrl} className={`flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#81C784] px-4 py-3 text-center text-sm font-medium text-[#0C0C0E] transition-colors hover:bg-[#9CCC9F] ${focusStyle}`}>
+                <p className="mb-5 text-xs leading-6 text-[#BEC8BD]">{t.annual.billingNote}</p>
+                <a href={webSubscriptionUrl} className={`flex min-h-14 items-center justify-center gap-2 rounded-xl bg-[#81C784] px-4 py-3.5 text-center text-base font-medium text-[#0C0C0E] transition-colors hover:bg-[#9CCC9F] ${focusStyle}`}>
                   {t.annual.cta}
                   <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
                 </a>
-                <p className="mt-3 text-center text-xs text-[#BEC8BD]">{t.annual.availability}</p>
+                <p className="mt-3 text-center text-xs leading-6 text-[#BEC8BD]">{t.annual.ctaHint}</p>
+                <a href={webSubscriptionUrl} className={`mt-3 inline-flex items-center justify-center self-center text-[11px] leading-5 text-[#8F918C] transition-colors hover:text-[#BEC8BD] ${focusStyle}`}>
+                  {t.annual.statusCta}
+                </a>
                 <p className="mt-4 text-xs leading-6 text-[#BEC8BD]">{t.annual.note}</p>
                 <a href={appStoreUrl} className={`mt-2 inline-flex items-center gap-1.5 text-xs text-[#A7D6A5] underline decoration-[#81C784]/30 underline-offset-4 ${focusStyle}`}>
                   {t.annual.ios}

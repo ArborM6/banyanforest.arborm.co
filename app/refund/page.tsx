@@ -16,12 +16,12 @@ interface RefundContent {
 const content: Record<RefundLang, RefundContent> = {
   "zh-Hans": {
     title: "退款政策",
-    lastUpdated: "最后更新：2026-11-06",
+    lastUpdated: "最后更新：2026-12-03",
     sections: [
       {
         title: "一、适用范围",
         content:
-          "本退款政策适用于独木成林（BanyanDay）付费会员及相关订阅服务，由合肥阿博木科技有限责任公司提供。购买渠道包括 Apple App Store 应用内购买，以及未来通过网页或第三方支付服务商（如 Paddle、Lemon Squeezy 等）完成的订阅。",
+          "本退款政策适用于独木成林（BanyanDay）付费会员及相关订阅服务，由合肥阿博木科技有限责任公司提供。购买渠道包括 Apple App Store 应用内购买，以及通过网页由第三方支付服务商 Dodo Payments 完成的订阅。",
       },
       {
         title: "二、App Store 购买",
@@ -29,9 +29,9 @@ const content: Record<RefundLang, RefundContent> = {
           "通过 Apple App Store 完成的订阅（含年度会员等）由 Apple 作为销售方处理取消与退款。您可在 Apple ID → 订阅 中取消自动续订。退款请通过 Apple 的退款流程申请（例如 reportaproblem.apple.com 或设备上的「报告问题」）。删除独木成林账号不会自动取消订阅，也不会产生退款；取消订阅与退款须分别通过 Apple 办理。",
       },
       {
-        title: "三、网页 / 第三方结账（Paddle、Lemon Squeezy 等）",
+        title: "三、网页订阅（Dodo Payments）",
         content:
-          "若您通过网页或第三方商户记录方（Merchant of Record，如 Paddle、Lemon Squeezy 等）购买订阅，可登录该服务商的客户门户取消续订，或发送邮件至 hello@arborm.com 申请协助。在购买后 14 日内，若会员权益尚未被实质使用，您可申请退款，具体以适用法律及该支付服务商的买家保护政策为准。退款可能由该服务商作为商户记录方直接处理。",
+          "若您通过网页或第三方商户记录方（Merchant of Record）Dodo Payments 购买订阅，可在独木成林 Web App 的「设置 → 订阅」中管理，或登录该服务商的客户门户取消续订，也可发送邮件至 hello@arborm.com 申请协助。在购买后 14 日内，若会员权益尚未被实质使用，您可申请退款，具体以适用法律及该支付服务商的买家保护政策为准。退款可能由该服务商作为商户记录方直接处理。",
       },
       {
         title: "四、部分期限与续订",
@@ -59,12 +59,12 @@ const content: Record<RefundLang, RefundContent> = {
   },
   "zh-Hant": {
     title: "退款政策",
-    lastUpdated: "最後更新：2026-11-06",
+    lastUpdated: "最後更新：2026-12-03",
     sections: [
       {
         title: "一、適用範圍",
         content:
-          "本退款政策適用於獨木成林（BanyanDay）付費會員及相關訂閱服務，由合肥阿博木科技有限責任公司提供。購買管道包括 Apple App Store 應用內購買，以及未來透過網頁或第三方支付服務商（如 Paddle、Lemon Squeezy 等）完成的訂閱。",
+          "本退款政策適用於獨木成林（BanyanDay）付費會員及相關訂閱服務，由合肥阿博木科技有限責任公司提供。購買管道包括 Apple App Store 應用內購買，以及透過網頁由第三方支付服務商 Dodo Payments 完成的訂閱。",
       },
       {
         title: "二、App Store 購買",
@@ -72,9 +72,9 @@ const content: Record<RefundLang, RefundContent> = {
           "透過 Apple App Store 完成的訂閱（含年度會員等）由 Apple 作為銷售方處理取消與退款。您可在 Apple ID → 訂閱 中取消自動續訂。退款請透過 Apple 的退款流程申請（例如 reportaproblem.apple.com 或裝置上的「回報問題」）。刪除獨木成林帳號不會自動取消訂閱，也不會產生退款；取消訂閱與退款須分別透過 Apple 辦理。",
       },
       {
-        title: "三、網頁 / 第三方結帳（Paddle、Lemon Squeezy 等）",
+        title: "三、網頁訂閱（Dodo Payments）",
         content:
-          "若您透過網頁或第三方商戶記錄方（Merchant of Record，如 Paddle、Lemon Squeezy 等）購買訂閱，可登入該服務商的客戶入口取消續訂，或發送郵件至 hello@arborm.com 申請協助。在購買後 14 日內，若會員權益尚未被實質使用，您可申請退款，具體以適用法律及該支付服務商的買家保護政策為準。退款可能由該服務商作為商戶記錄方直接處理。",
+          "若您透過網頁或第三方商戶記錄方（Merchant of Record）Dodo Payments 購買訂閱，可在獨木成林 Web App 的「設定 → 訂閱」中管理，或登入該服務商的客戶入口取消續訂，也可發送郵件至 hello@arborm.com 申請協助。在購買後 14 日內，若會員權益尚未被實質使用，您可申請退款，具體以適用法律及該支付服務商的買家保護政策為準。退款可能由該服務商作為商戶記錄方直接處理。",
       },
       {
         title: "四、部分期限與續訂",
@@ -102,12 +102,12 @@ const content: Record<RefundLang, RefundContent> = {
   },
   en: {
     title: "Refund Policy",
-    lastUpdated: "Last Updated: November 6, 2026",
+    lastUpdated: "Last Updated: December 3, 2026",
     sections: [
       {
         title: "1. Scope",
         content:
-          'This Refund Policy applies to paid membership and related subscriptions for BanyanDay (独木成林), provided by Hefei ArborM Technology Co., Ltd. Purchase channels include Apple App Store in-app purchases and, when available, web or third-party checkout providers (such as Paddle, Lemon Squeezy, and similar).',
+          'This Refund Policy applies to paid membership and related subscriptions for BanyanDay (独木成林), provided by Hefei ArborM Technology Co., Ltd. Purchase channels include Apple App Store in-app purchases and web subscriptions processed by our third-party payment provider, Dodo Payments.',
       },
       {
         title: "2. App Store Purchases",
@@ -115,9 +115,9 @@ const content: Record<RefundLang, RefundContent> = {
           "Subscriptions purchased through the Apple App Store (including yearly membership) are sold by Apple. Cancel auto-renewal in Apple ID → Subscriptions. Request refunds through Apple’s process (for example reportaproblem.apple.com or “Report a Problem” on your device). Deleting your BanyanDay account does not cancel a subscription or issue a refund; cancellation and refunds must be handled with Apple separately.",
       },
       {
-        title: "3. Web / Third-Party Checkout (Paddle, Lemon Squeezy, etc.)",
+        title: "3. Web Subscriptions (Dodo Payments)",
         content:
-          "If you purchase via the web or a third-party Merchant of Record (such as Paddle or Lemon Squeezy), cancel renewal through that provider’s customer portal, or email hello@arborm.com for help. Within 14 days of purchase, if membership benefits have not been substantially used, you may request a refund, subject to applicable law and the payment provider’s buyer-protection policies. The provider may process the refund as Merchant of Record.",
+          "If you purchase via the web through our Merchant of Record, Dodo Payments, manage or cancel renewal in the BanyanDay Web App under Settings → Subscription, through that provider’s customer portal, or by emailing hello@arborm.com for help. Within 14 days of purchase, if membership benefits have not been substantially used, you may request a refund, subject to applicable law and the payment provider’s buyer-protection policies. The provider may process the refund as Merchant of Record.",
       },
       {
         title: "4. Partial Periods and Renewals",
@@ -171,7 +171,7 @@ export default async function RefundPage({
 
   return (
     <main className="min-h-screen bg-[#0C0C0E] py-20 px-6">
-      {/* Language switcher — three options for Paddle/Lemon review */}
+      {/* Language switcher — three options for payment-provider review */}
       <div className="fixed top-6 right-6 z-50 flex items-center gap-1 px-2 py-1.5 bg-[rgba(20,20,22,0.8)] backdrop-blur-sm border border-[rgba(245,242,236,0.15)] rounded-full">
         {LANGS.map((item, i) => (
           <span key={item.key} className="flex items-center gap-1">

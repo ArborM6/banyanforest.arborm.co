@@ -5,6 +5,7 @@ export const annualSubscription = {
 }
 
 export const webAppUrl = "https://dmcl.arborm.co"
+export const webSubscriptionUrl = `${webAppUrl}/settings/subscription`
 export const appStoreUrl =
   "https://apps.apple.com/app/%E7%8D%A8%E6%9C%A8%E6%88%90%E6%9E%97/id6760972773"
 
