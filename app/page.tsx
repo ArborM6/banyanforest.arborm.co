@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion"
+import { motion, useInView, useReducedMotion } from "framer-motion"
 import { useSearchParams } from "next/navigation"
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react"
 import { Sun, Coffee, Moon, Mail, Signal, Wifi, BatteryFull } from "lucide-react"
@@ -385,30 +385,46 @@ function DuoPhoneFrame({ screens }: { screens: ReactNode[] }) {
 }
 
 function WidgetPreview({
-  name, src, position, caption, className, duo = false,
+  name, slides, activeIndex, className, duo = false,
 }: {
   name: string
-  src: string
-  position: string
-  caption?: string
+  slides: readonly { src: string; position: string; caption: string }[]
+  activeIndex: number
   className: string
   duo?: boolean
 }) {
   return (
     <div className={`relative overflow-hidden bg-black shadow-lg ring-1 ring-white/10 ${duo ? "rounded-[5cqw]" : "rounded-[7cqw]"} ${className}`}>
-      <AnimatePresence initial={false}>
-        <motion.div key={`${name}-${src}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { delay: 0.25, duration: 0.01 } }} transition={{ duration: 0.25 }} className="absolute inset-0 bg-black">
-          <Image src={src} alt={`${name} Widget`} fill loading="eager" className={`object-cover ${position}`} sizes={name === "Small" ? "94px" : "210px"} />
-          {caption && (
-            <>
-              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
-              <p className={`absolute font-sans leading-relaxed text-white [text-shadow:0_1px_4px_black] ${duo ? "inset-x-[3cqw] bottom-[3cqw] text-[2.8cqw]" : "inset-x-[4cqw] bottom-[4cqw] text-[4cqw]"} ${name === "Medium" ? "text-center" : ""}`}>
-                {caption}
-              </p>
-            </>
-          )}
-        </motion.div>
-      </AnimatePresence>
+      {slides.map((slide, index) => {
+        const isActive = index === activeIndex
+        return (
+          <div
+            key={slide.src}
+            className={`absolute inset-0 transition-opacity duration-500 ease-in-out ${
+              isActive ? "opacity-100" : "opacity-0"
+            }`}
+            style={{ zIndex: isActive ? 1 : 0 }}
+          >
+            <Image
+              src={slide.src}
+              alt={isActive ? `${name} Widget` : ""}
+              fill
+              priority={index === 0}
+              loading={index === 0 ? undefined : "eager"}
+              className={`object-cover ${slide.position}`}
+              sizes={name === "Small" ? "94px" : "210px"}
+            />
+            {slide.caption && (
+              <>
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
+                <p className={`absolute font-sans leading-relaxed text-white [text-shadow:0_1px_4px_black] ${duo ? "inset-x-[3cqw] bottom-[3cqw] text-[2.8cqw]" : "inset-x-[4cqw] bottom-[4cqw] text-[4cqw]"} ${name === "Medium" ? "text-center" : ""}`}>
+                  {slide.caption}
+                </p>
+              </>
+            )}
+          </div>
+        )
+      })}
     </div>
   )
 }
@@ -801,79 +817,107 @@ function RingsSection({ lang }: { lang: Lang }) {
 }
 
 // Widget Section
+const WIDGET_SLIDES = [
+  {
+    src: "/images/widget-egyptian-boat.jpg",
+    mediumText: {
+      zh: "纸草与河流环绕亡者",
+      en: "Papyrus and water encircle the departed",
+    },
+    largeText: {
+      zh: "古埃及墓室中的船、树和水，像一张静默的地图。",
+      en: "Boats, trees, and water form a quiet map from an ancient Egyptian tomb.",
+    },
+    smallPosition: "object-[50%_50%]",
+    mediumPosition: "object-[50%_50%]",
+    largePosition: "object-[50%_50%]",
+  },
+  {
+    src: "/images/widget-japanese-robe.jpg",
+    mediumText: {
+      zh: "镜中一瞬，衣袍如水",
+      en: "A mirrored pause, a robe like water",
+    },
+    largeText: {
+      zh: "蓝色织物、镜面和凝视，安静地把时间留住。",
+      en: "Blue fabric, reflection, and gaze quietly hold time in place.",
+    },
+    smallPosition: "object-[50%_42%]",
+    mediumPosition: "object-[48%_36%]",
+    largePosition: "object-[50%_40%]",
+  },
+  {
+    src: "/images/widget-crater-slopes.jpg",
+    mediumText: {
+      zh: "山坡重复着风的痕迹",
+      en: "Slopes repeat the traces of wind",
+    },
+    largeText: {
+      zh: "从另一颗星球望见纹理、坡面和时间的力量。",
+      en: "Texture, slope, and the force of time seen from another world.",
+    },
+    smallPosition: "object-[45%_50%]",
+    mediumPosition: "object-[44%_52%]",
+    largePosition: "object-[45%_50%]",
+  },
+  {
+    src: "/images/widget-curtain-light.jpg",
+    mediumText: {
+      zh: "窗帘收住一束下午",
+      en: "A curtain catches the afternoon",
+    },
+    largeText: {
+      zh: "光穿过纱帘，房间在一瞬间变得柔软。",
+      en: "Light passes through lace, and the room softens for a moment.",
+    },
+    smallPosition: "object-[42%_50%]",
+    mediumPosition: "object-[42%_52%]",
+    largePosition: "object-[43%_50%]",
+  },
+] as const
+
 function WidgetSection({ lang }: { lang: Lang }) {
   const t = i18n[lang].widget
-  const widgetSlides = [
-    {
-      src: "/images/widget-egyptian-boat.jpg",
-      mediumText: {
-        zh: "纸草与河流环绕亡者",
-        en: "Papyrus and water encircle the departed",
-      },
-      largeText: {
-        zh: "古埃及墓室中的船、树和水，像一张静默的地图。",
-        en: "Boats, trees, and water form a quiet map from an ancient Egyptian tomb.",
-      },
-      smallPosition: "object-[50%_50%]",
-      mediumPosition: "object-[50%_50%]",
-      largePosition: "object-[50%_50%]",
-    },
-    {
-      src: "/images/widget-japanese-robe.jpg",
-      mediumText: {
-        zh: "镜中一瞬，衣袍如水",
-        en: "A mirrored pause, a robe like water",
-      },
-      largeText: {
-        zh: "蓝色织物、镜面和凝视，安静地把时间留住。",
-        en: "Blue fabric, reflection, and gaze quietly hold time in place.",
-      },
-      smallPosition: "object-[50%_42%]",
-      mediumPosition: "object-[48%_36%]",
-      largePosition: "object-[50%_40%]",
-    },
-    {
-      src: "/images/widget-crater-slopes.jpg",
-      mediumText: {
-        zh: "山坡重复着风的痕迹",
-        en: "Slopes repeat the traces of wind",
-      },
-      largeText: {
-        zh: "从另一颗星球望见纹理、坡面和时间的力量。",
-        en: "Texture, slope, and the force of time seen from another world.",
-      },
-      smallPosition: "object-[45%_50%]",
-      mediumPosition: "object-[44%_52%]",
-      largePosition: "object-[45%_50%]",
-    },
-    {
-      src: "/images/widget-curtain-light.jpg",
-      mediumText: {
-        zh: "窗帘收住一束下午",
-        en: "A curtain catches the afternoon",
-      },
-      largeText: {
-        zh: "光穿过纱帘，房间在一瞬间变得柔软。",
-        en: "Light passes through lace, and the room softens for a moment.",
-      },
-      smallPosition: "object-[42%_50%]",
-      mediumPosition: "object-[42%_52%]",
-      largePosition: "object-[43%_50%]",
-    },
-  ]
   const [activeWidget, setActiveWidget] = useState(0)
-  const widget = widgetSlides[activeWidget]
   const phoneWidgets = [
-    { name: "Small", className: "w-full aspect-square", position: widget.smallPosition, caption: "" },
-    { name: "Medium", className: "col-span-2 w-full aspect-[329/155]", position: widget.mediumPosition, caption: widget.mediumText[lang] },
+    {
+      name: "Small",
+      className: "w-full aspect-square",
+      slides: WIDGET_SLIDES.map((slide) => ({
+        src: slide.src,
+        position: slide.smallPosition,
+        caption: "",
+      })),
+    },
+    {
+      name: "Medium",
+      className: "col-span-2 w-full aspect-[329/155]",
+      slides: WIDGET_SLIDES.map((slide) => ({
+        src: slide.src,
+        position: slide.mediumPosition,
+        caption: slide.mediumText[lang],
+      })),
+    },
   ]
   // Compensate for the Duo's perspective so the Large preview reads as a square.
   const duoWidgets = [
     {
-      name: "Large", className: "w-full aspect-[9/8]", position: widget.largePosition, caption: widget.largeText[lang],
+      name: "Large",
+      className: "w-full aspect-[9/8]",
+      slides: WIDGET_SLIDES.map((slide) => ({
+        src: slide.src,
+        position: slide.largePosition,
+        caption: slide.largeText[lang],
+      })),
     },
     {
-      name: "Extra Large", className: "w-full aspect-[7/10]", position: widget.largePosition, caption: widget.largeText[lang],
+      name: "Extra Large",
+      className: "w-full aspect-[7/10]",
+      slides: WIDGET_SLIDES.map((slide) => ({
+        src: slide.src,
+        position: slide.largePosition,
+        caption: slide.largeText[lang],
+      })),
     },
   ]
 
@@ -881,8 +925,7 @@ function WidgetSection({ lang }: { lang: Lang }) {
     let cancelled = false
     let interval: number | undefined
 
-    // Decode before rotating; keep the outgoing artwork opaque until the next fade finishes.
-    void Promise.all(widgetSlides.map(async (slide, index) => {
+    void Promise.all(WIDGET_SLIDES.map(async (slide, index) => {
       const image = new window.Image()
       image.src = slide.src
       try {
@@ -906,7 +949,7 @@ function WidgetSection({ lang }: { lang: Lang }) {
       cancelled = true
       window.clearInterval(interval)
     }
-  }, [widgetSlides.length])
+  }, [])
 
   return (
     <section id="widget" className="py-32 px-6 bg-[#1A1A1D] scroll-mt-16">
@@ -932,9 +975,9 @@ function WidgetSection({ lang }: { lang: Lang }) {
                   </div>
                   <div aria-hidden="true" className="absolute top-[1.5%] left-1/2 h-[4.2%] w-[33%] -translate-x-1/2 rounded-full bg-black" />
                   <div className="absolute inset-x-[6%] top-[13%] grid grid-cols-2 gap-[6cqw]">
-                    <WidgetPreview {...phoneWidgets[0]} src={widget.src} />
+                    <WidgetPreview {...phoneWidgets[0]} activeIndex={activeWidget} />
                     <WidgetAppIcon name={t.appName} />
-                    <WidgetPreview {...phoneWidgets[1]} src={widget.src} />
+                    <WidgetPreview {...phoneWidgets[1]} activeIndex={activeWidget} />
                   </div>
                   <div aria-hidden="true" className="absolute bottom-[1.5%] left-1/2 h-[0.6%] w-[32%] -translate-x-1/2 rounded-full bg-white/70" />
                 </div>
@@ -948,11 +991,11 @@ function WidgetSection({ lang }: { lang: Lang }) {
             <figure aria-label={lang === "zh" ? "Duo 雙屏手機小組件" : "Duo phone widgets"} className="mx-auto flex w-full max-w-[660px] flex-col items-center gap-6">
               <DuoPhoneFrame screens={[
                 <div key="large-app" className="absolute inset-x-[13%] top-[11%] flex flex-col gap-[7cqw]">
-                  <WidgetPreview {...duoWidgets[0]} src={widget.src} duo />
+                  <WidgetPreview {...duoWidgets[0]} activeIndex={activeWidget} duo />
                   <WidgetAppIcon name={t.appName} duo />
                 </div>,
                 <div key="extra-large" className="absolute inset-x-[13%] top-1/2 -translate-y-1/2">
-                  <WidgetPreview {...duoWidgets[1]} src={widget.src} duo />
+                  <WidgetPreview {...duoWidgets[1]} activeIndex={activeWidget} duo />
                 </div>,
               ]} />
               <figcaption className="grid w-full grid-cols-2 gap-4 text-center text-sm font-sans text-[rgba(245,242,236,0.5)]">
