@@ -525,32 +525,108 @@ function SlotSection({ lang }: { lang: Lang }) {
 }
 
 // Mode Comparison Section
+const MODE_SLIDES = [
+  {
+    immersive: "/images/mode-immersive-screenshot.webp",
+    gallery: "/images/mode-gallery-screenshot.webp",
+  },
+  {
+    immersive: "/images/mode-immersive-window.webp",
+    gallery: "/images/mode-gallery-window.webp",
+  },
+  {
+    immersive: "/images/mode-immersive-lotus.webp",
+    gallery: "/images/mode-gallery-lotus.webp",
+  },
+] as const
+
+const MODE_IMAGE_SRCS = MODE_SLIDES.flatMap((slide) => [slide.immersive, slide.gallery])
+
+function ModePhoneFrame({
+  alt,
+  sources,
+  activeIndex,
+}: {
+  alt: string
+  sources: readonly string[]
+  activeIndex: number
+}) {
+  return (
+    <div className="relative w-[280px] h-[590px] bg-[#0C0C0E] rounded-[40px] p-2 shadow-2xl mb-8">
+      <div className="relative w-full h-full rounded-[32px] overflow-hidden">
+        {sources.map((src, index) => {
+          const isActive = index === activeIndex
+          return (
+            <Image
+              key={src}
+              src={src}
+              alt={isActive ? alt : ""}
+              fill
+              priority={index === 0}
+              loading={index === 0 ? undefined : "eager"}
+              className={`object-cover transition-opacity duration-500 ease-in-out ${
+                isActive ? "opacity-100" : "opacity-0"
+              }`}
+              style={{ zIndex: isActive ? 1 : 0 }}
+              sizes="280px"
+            />
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 function ModeSection({ lang }: { lang: Lang }) {
   const t = i18n[lang].mode
-  const modeSlides = [
-    {
-      immersive: "/images/mode-immersive-screenshot.png",
-      gallery: "/images/mode-gallery-screenshot.png",
-    },
-    {
-      immersive: "/images/mode-immersive-window.png",
-      gallery: "/images/mode-gallery-window.png",
-    },
-    {
-      immersive: "/images/mode-immersive-lotus.png",
-      gallery: "/images/mode-gallery-lotus.png",
-    },
-  ]
   const [activeMode, setActiveMode] = useState(0)
-  const modeSlide = modeSlides[activeMode]
+  const readyRef = useRef(new Set<string>())
+
+  useEffect(() => {
+    let cancelled = false
+    const markReady = (src: string) => {
+      if (!cancelled) readyRef.current.add(src)
+    }
+
+    const preloaders = MODE_IMAGE_SRCS.map((src) => {
+      const img = new window.Image()
+      const onReady = () => {
+        if (typeof img.decode === "function") {
+          img.decode().then(() => markReady(src)).catch(() => markReady(src))
+        } else {
+          markReady(src)
+        }
+      }
+      img.onload = onReady
+      img.onerror = () => markReady(src)
+      img.src = src
+      if (img.complete && img.naturalWidth > 0) onReady()
+      return img
+    })
+
+    return () => {
+      cancelled = true
+      preloaders.forEach((img) => {
+        img.onload = null
+        img.onerror = null
+      })
+    }
+  }, [])
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setActiveMode((current) => (current + 1) % modeSlides.length)
+      setActiveMode((current) => {
+        const next = (current + 1) % MODE_SLIDES.length
+        const slide = MODE_SLIDES[next]
+        if (readyRef.current.has(slide.immersive) && readyRef.current.has(slide.gallery)) {
+          return next
+        }
+        return current
+      })
     }, 2000)
 
     return () => window.clearInterval(interval)
-  }, [modeSlides.length])
+  }, [])
 
   return (
     <section id="mode" className="py-32 px-6 bg-[#1A1A1D] scroll-mt-16">
@@ -585,50 +661,22 @@ function ModeSection({ lang }: { lang: Lang }) {
         >
           {/* Immersive Mode */}
           <motion.div variants={fadeInUp} transition={{ duration: 0.8 }} className="flex flex-col items-center">
-            <div className="relative w-[280px] h-[590px] bg-[#0C0C0E] rounded-[40px] p-2 shadow-2xl mb-8">
-              <div className="relative w-full h-full rounded-[32px] overflow-hidden">
-                <motion.div
-                  key={`immersive-${modeSlide.immersive}`}
-                  initial={{ opacity: 0, scale: 1.01 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.45 }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={modeSlide.immersive}
-                    alt={t.immersive}
-                    fill
-                    className="object-cover"
-                    sizes="280px"
-                  />
-                </motion.div>
-              </div>
-            </div>
+            <ModePhoneFrame
+              alt={t.immersive}
+              sources={MODE_SLIDES.map((slide) => slide.immersive)}
+              activeIndex={activeMode}
+            />
             <h3 className="font-serif text-xl mb-2 text-[#F5F2EC]">{t.immersive}</h3>
             <p className="text-[rgba(245,242,236,0.5)] text-sm font-sans">Immersive</p>
           </motion.div>
 
           {/* Canvas Mode */}
           <motion.div variants={fadeInUp} transition={{ duration: 0.8 }} className="flex flex-col items-center">
-            <div className="relative w-[280px] h-[590px] bg-[#0C0C0E] rounded-[40px] p-2 shadow-2xl mb-8">
-              <div className="relative w-full h-full rounded-[32px] overflow-hidden">
-                <motion.div
-                  key={`gallery-${modeSlide.gallery}`}
-                  initial={{ opacity: 0, scale: 1.01 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.45 }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={modeSlide.gallery}
-                    alt={t.canvas}
-                    fill
-                    className="object-cover"
-                    sizes="280px"
-                  />
-                </motion.div>
-              </div>
-            </div>
+            <ModePhoneFrame
+              alt={t.canvas}
+              sources={MODE_SLIDES.map((slide) => slide.gallery)}
+              activeIndex={activeMode}
+            />
             <h3 className="font-serif text-xl mb-2 text-[#F5F2EC]">{t.canvas}</h3>
             <p className="text-[rgba(245,242,236,0.5)] text-sm font-sans">Canvas</p>
           </motion.div>
