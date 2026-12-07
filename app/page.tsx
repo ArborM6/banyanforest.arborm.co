@@ -306,7 +306,7 @@ function HeroSection({ lang }: { lang: Lang }) {
           </a>
           <a
             href={loginHref}
-            className="flex-1 px-2 py-3 bg-[#E09088] text-[#0C0C0E] rounded-[16px] font-sans text-sm font-medium hover:bg-[#E89F97] transition-colors duration-300 text-center"
+            className="flex-1 px-2 py-3 bg-[#81C784] text-[#0C0C0E] rounded-[16px] font-sans text-sm font-medium hover:bg-[#9CCC9F] transition-colors duration-300 text-center"
           >
             {t.login}
           </a>
@@ -317,11 +317,11 @@ function HeroSection({ lang }: { lang: Lang }) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.25 }}
-        className="mt-4"
+        className="mt-3 w-full max-w-[24rem]"
       >
         <Link
           href={`/pricing?lang=${lang}`}
-          className="inline-flex items-center gap-2 text-sm text-[rgba(245,242,236,0.65)] transition-colors hover:text-[#81C784]"
+          className="block w-full max-w-[22rem] px-2 py-3 bg-[#E09088] text-[#0C0C0E] rounded-[16px] font-sans text-sm font-medium hover:bg-[#E89F97] transition-colors duration-300 text-center"
         >
           {t.membershipLink}
         </Link>
