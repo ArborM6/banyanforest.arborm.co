@@ -165,20 +165,24 @@ export default async function PricingPage({ searchParams }: PageProps) {
                     </li>
                   ))}
                 </ul>
-                <p className="mb-5 text-xs leading-6 text-[#BEC8BD]">{t.annual.billingNote}</p>
                 <a href={webSubscriptionUrl} className={`flex min-h-14 items-center justify-center gap-2 rounded-xl bg-[#81C784] px-4 py-3.5 text-center text-base font-medium text-[#0C0C0E] transition-colors hover:bg-[#9CCC9F] ${focusStyle}`}>
                   {t.annual.cta}
                   <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
                 </a>
-                <p className="mt-3 text-center text-xs leading-6 text-[#BEC8BD]">{t.annual.ctaHint}</p>
-                <a href={webSubscriptionUrl} className={`mt-3 inline-flex items-center justify-center self-center text-[11px] leading-5 text-[#8F918C] transition-colors hover:text-[#BEC8BD] ${focusStyle}`}>
-                  {t.annual.statusCta}
-                </a>
-                <p className="mt-4 text-xs leading-6 text-[#BEC8BD]">{t.annual.note}</p>
-                <a href={appStoreUrl} className={`mt-2 inline-flex items-center gap-1.5 text-xs text-[#A7D6A5] underline decoration-[#81C784]/30 underline-offset-4 ${focusStyle}`}>
-                  {t.annual.ios}
-                  <ArrowUpRight aria-hidden="true" className="size-3" />
-                </a>
+                <div className="mt-4 space-y-1 text-xs leading-6 text-[#BEC8BD]">
+                  {t.annual.note.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <a href={appStoreUrl} className={`inline-flex items-center gap-1.5 text-xs text-[#A7D6A5] underline decoration-[#81C784]/30 underline-offset-4 ${focusStyle}`}>
+                    {t.annual.ios}
+                    <ArrowUpRight aria-hidden="true" className="size-3" />
+                  </a>
+                  <a href={webSubscriptionUrl} className={`inline-flex items-center text-xs text-[#8F918C] underline decoration-[#8F918C]/30 underline-offset-4 transition-colors hover:text-[#BEC8BD] ${focusStyle}`}>
+                    {t.annual.statusCta}
+                  </a>
+                </div>
               </article>
             </div>
             <aside className="mt-6 flex gap-4 rounded-xl border border-white/[0.07] px-5 py-5 sm:px-7">
