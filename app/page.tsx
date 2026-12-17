@@ -22,8 +22,8 @@ const i18n = {
     hero: {
       title: "獨木成林",
       video: "獨木成林宣傳片",
-      subtitle: "讓每一天都值得記錄",
-      tagline: "願我們每個人都能成為更豐富的自己。",
+      subtitle: "每天收到三張精美卡片",
+      tagline: "獻給熱愛藝術/文學/電影/音樂/天文的你",
       download: "iOS 下载",
       login: "Web/Android",
       membership: "會員與訂閱",
@@ -102,8 +102,8 @@ const i18n = {
     hero: {
       title: "BanyanDay",
       video: "BanyanDay promotional video",
-      subtitle: "Make every day worth remembering",
-      tagline: "May each of us become a richer self.",
+      subtitle: "Three beautiful cards, every day",
+      tagline: "For those who love art, literature, film, music, and astronomy",
       download: "iOS Download",
       login: "Web/Android",
       membership: "Membership & pricing",
@@ -284,7 +284,7 @@ function HeroSection({ lang }: { lang: Lang }) {
             priority
           />
 
-          <div className="space-y-1 text-left font-serif">
+          <div className="space-y-1 text-left font-serif text-balance">
             <h1 className="text-xl leading-tight font-semibold sm:text-2xl">{t.title}</h1>
             <p className="text-lg leading-snug text-[#F5F2EC] sm:text-xl">{t.subtitle}</p>
             <p className="text-base leading-relaxed text-foreground-muted">{t.tagline}</p>
