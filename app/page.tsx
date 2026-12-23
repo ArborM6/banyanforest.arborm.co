@@ -25,7 +25,8 @@ const i18n = {
       subtitle: "每天收到三張精美卡片",
       tagline: "獻給熱愛藝術/文學/電影/音樂/天文的你",
       download: "iOS 下载",
-      login: "Web/Android",
+      android: "Android 下载",
+      web: "Web 版",
       membership: "會員與訂閱",
       membershipLink: "免費&訂閱",
     },
@@ -105,7 +106,8 @@ const i18n = {
       subtitle: "Three beautiful cards, every day",
       tagline: "For those who love art, literature, film, music, and astronomy",
       download: "iOS Download",
-      login: "Web/Android",
+      android: "Android",
+      web: "Web",
       membership: "Membership & pricing",
       membershipLink: "Free & Membership",
     },
@@ -296,19 +298,27 @@ function HeroSection({ lang }: { lang: Lang }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-7 flex w-full max-w-[22rem] gap-3"
+          className="mt-7 flex w-full max-w-[22rem] gap-2 sm:gap-3"
         >
           <a
             href="https://apps.apple.com/app/%E7%8D%A8%E6%9C%A8%E6%88%90%E6%9E%97/id6760972773"
-            className="flex-1 px-2 py-3 bg-[#81C784] text-[#0C0C0E] rounded-[16px] font-sans text-sm font-medium hover:bg-[#9CCC9F] transition-colors duration-300 text-center"
+            className="flex flex-1 min-w-0 items-center justify-center whitespace-nowrap px-1 sm:px-2 py-3 bg-[#81C784] text-[#0C0C0E] rounded-[16px] font-sans text-[13px] sm:text-sm font-medium hover:bg-[#9CCC9F] transition-colors duration-300 text-center"
           >
             {t.download}
           </a>
           <a
-            href={loginHref}
-            className="flex-1 px-2 py-3 bg-[#81C784] text-[#0C0C0E] rounded-[16px] font-sans text-sm font-medium hover:bg-[#9CCC9F] transition-colors duration-300 text-center"
+            href="https://play.google.com/store/apps/details?id=com.arborm.banyanforest"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-1 min-w-0 items-center justify-center whitespace-nowrap px-1 sm:px-2 py-3 bg-[#81C784] text-[#0C0C0E] rounded-[16px] font-sans text-[13px] sm:text-sm font-medium hover:bg-[#9CCC9F] transition-colors duration-300 text-center"
           >
-            {t.login}
+            {t.android}
+          </a>
+          <a
+            href={loginHref}
+            className="flex flex-1 min-w-0 items-center justify-center whitespace-nowrap px-1 sm:px-2 py-3 bg-[#81C784] text-[#0C0C0E] rounded-[16px] font-sans text-[13px] sm:text-sm font-medium hover:bg-[#9CCC9F] transition-colors duration-300 text-center"
+          >
+            {t.web}
           </a>
         </motion.div>
       </div>
