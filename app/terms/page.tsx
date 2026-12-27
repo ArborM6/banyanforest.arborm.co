@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { pageMetadata, type LocalizedPageProps } from "@/lib/seo"
+import { brand, pageHref, pageLocale } from "@/lib/site"
 
 interface TermsContent {
   title: string
@@ -133,29 +135,34 @@ const content: Record<string, TermsContent> = {
   },
 }
 
-export default async function TermsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ lang?: string }>
-}) {
-  const params = await searchParams
-  const lang = params.lang === "en" ? "en" : "zh"
-  const c = content[lang]
-  const targetLang = lang === "zh" ? "en" : "zh"
+export async function generateMetadata({ searchParams }: LocalizedPageProps) {
+  const locale = pageLocale("/terms", (await searchParams).lang)
+  const title = content[locale === "en" ? "en" : "zh"].title
+  const description = locale === "en"
+    ? "Read the terms for using Banyan Day, including your account, content and intellectual property."
+    : "獨木成林的服務條款，涵蓋帳號、內容使用、智慧財產權與服務規則。"
+  return pageMetadata("/terms", locale, `${title} · ${brand[locale]}`, description)
+}
+
+export default async function TermsPage({ searchParams }: LocalizedPageProps) {
+  const locale = pageLocale("/terms", (await searchParams).lang)
+  const c = content[locale === "en" ? "en" : "zh"]
+  const targetLang = locale === "en" ? "zh-Hant" : "en"
 
   return (
-    <main className="min-h-screen bg-[#0C0C0E] py-20 px-6">
+    <main lang={locale} className="min-h-screen bg-[#0C0C0E] py-20 px-6">
       {/* Language switcher */}
-      <Link
-        href={`/terms?lang=${targetLang}`}
+      <a
+        href={pageHref("/terms", targetLang)}
+        hrefLang={targetLang}
         className="fixed top-6 right-6 z-50 px-4 py-2 bg-[rgba(20,20,22,0.8)] backdrop-blur-sm border border-[rgba(245,242,236,0.15)] rounded-full text-[#F5F2EC] font-sans text-sm hover:border-[#81C784] hover:text-[#81C784] transition-colors"
       >
         {c.langSwitch}
-      </Link>
+      </a>
 
       <div className="max-w-3xl mx-auto">
         <Link
-          href={`/?lang=${lang}`}
+          href={pageHref("/", locale)}
           className="inline-flex items-center gap-2 text-[#81C784] font-sans text-sm mb-12 hover:opacity-80 transition-opacity"
         >
           <span>←</span>

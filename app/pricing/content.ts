@@ -86,7 +86,7 @@ export const pricingContent = {
       {
         question: "30 天完整體驗和付費訂閱一樣嗎？",
         answer:
-          "並不相同。30 天完整體驗是註冊後提供的帳號權益，無需綁定支付方式，也不必先開啟付費訂閱。Web 年度會員為每年 5 美元，購買時扣款，其後按年自動續訂，可隨時取消。開始付費訂閱後，權益以該訂閱為準，不會與 30 天體驗疊加。Apple 的免費試用或首年優惠屬於 App Store 訂閱，由 Apple 判定資格；試用期限、後續價格與自動續訂安排，以購買確認頁為準。",
+          "並不相同。30 天完整體驗是註冊後提供的帳號權益，無需綁定支付方式，也不必先開啟付費訂閱。Web 年度會員為每年 5 美元，購買時扣款，其後按年自動續訂，可隨時取消。開始付費訂閱後，權益以該訂閱為準，不會與 30 天體驗疊加。透過 App Store 訂閱時，價格與自動續訂安排以 Apple 的購買確認頁為準。",
       },
       {
         question: "如何在網頁訂閱或取消？",
@@ -198,7 +198,7 @@ export const pricingContent = {
       {
         question: "Is the 30-day full experience the same as a paid subscription?",
         answer:
-          "They are separate, and they do not stack. The 30-day full experience is an account benefit after registration; it does not require adding a payment method or starting a paid subscription. The Web yearly plan is $5 USD per year, charged at purchase, then auto-renews until canceled. Once you start a paid subscription, that plan takes precedence. Apple determines eligibility for App Store trials and first-year offers. Their duration, subsequent price, and automatic renewal terms are shown on Apple's purchase confirmation screen.",
+          "They are separate, and they do not stack. The 30-day full experience is an account benefit after registration; it does not require adding a payment method or starting a paid subscription. The Web yearly plan is $5 USD per year, charged at purchase, then auto-renews until canceled. Once you start a paid subscription, that plan takes precedence. For App Store subscriptions, check Apple’s purchase confirmation screen for pricing and renewal terms.",
       },
       {
         question: "How do I subscribe or cancel on the Web?",

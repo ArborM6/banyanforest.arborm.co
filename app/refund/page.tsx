@@ -1,6 +1,6 @@
 import Link from "next/link"
-
-type RefundLang = "zh-Hans" | "zh-Hant" | "en"
+import { pageMetadata, type LocalizedPageProps } from "@/lib/seo"
+import { brand, pageHref, pageLocale, type Locale as RefundLang } from "@/lib/site"
 
 interface RefundContent {
   title: string
@@ -151,26 +151,22 @@ const LANGS: { key: RefundLang; label: string }[] = [
   { key: "en", label: "EN" },
 ]
 
-function resolveLang(raw?: string): RefundLang {
-  if (raw === "zh-Hant" || raw === "zh" || raw === "zh-TW" || raw === "zh-HK") {
-    return "zh-Hant"
+export async function generateMetadata({ searchParams }: LocalizedPageProps) {
+  const locale = pageLocale("/refund", (await searchParams).lang)
+  const description = {
+    "zh-Hans": "了解独木成林会员如何申请退款，以及取消续订和退款的区别。",
+    "zh-Hant": "了解獨木成林會員如何申請退款，以及取消續訂和退款的區別。",
+    en: "Find out how to request a refund for Banyan Day and how refunds differ from canceling renewal.",
   }
-  if (raw === "en") return "en"
-  return "zh-Hans"
+  return pageMetadata("/refund", locale, `${content[locale].title} · ${brand[locale]}`, description[locale])
 }
 
-export default async function RefundPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ lang?: string }>
-}) {
-  const params = await searchParams
-  const lang = resolveLang(params.lang)
+export default async function RefundPage({ searchParams }: LocalizedPageProps) {
+  const lang = pageLocale("/refund", (await searchParams).lang)
   const c = content[lang]
-  const homeLang = lang === "en" ? "en" : "zh"
 
   return (
-    <main className="min-h-screen bg-[#0C0C0E] py-20 px-6">
+    <main lang={lang} className="min-h-screen bg-[#0C0C0E] py-20 px-6">
       {/* Language switcher — three options for payment-provider review */}
       <div className="fixed top-6 right-6 z-50 flex items-center gap-1 px-2 py-1.5 bg-[rgba(20,20,22,0.8)] backdrop-blur-sm border border-[rgba(245,242,236,0.15)] rounded-full">
         {LANGS.map((item, i) => (
@@ -178,8 +174,9 @@ export default async function RefundPage({
             {i > 0 && (
               <span className="text-[rgba(245,242,236,0.25)] text-xs px-0.5">/</span>
             )}
-            <Link
-              href={`/refund?lang=${item.key}`}
+            <a
+              href={pageHref("/refund", item.key)}
+              hrefLang={item.key}
               className={`px-2.5 py-1 rounded-full font-sans text-sm transition-colors ${
                 lang === item.key
                   ? "text-[#81C784] bg-[rgba(129,199,132,0.12)]"
@@ -187,14 +184,14 @@ export default async function RefundPage({
               }`}
             >
               {item.label}
-            </Link>
+            </a>
           </span>
         ))}
       </div>
 
       <div className="max-w-3xl mx-auto">
         <Link
-          href={`/?lang=${homeLang}`}
+          href={pageHref("/", lang)}
           className="inline-flex items-center gap-2 text-[#81C784] font-sans text-sm mb-12 hover:opacity-80 transition-opacity"
         >
           <span>←</span>

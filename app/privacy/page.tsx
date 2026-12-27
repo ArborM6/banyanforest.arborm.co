@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { pageMetadata, type LocalizedPageProps } from "@/lib/seo"
+import { brand, pageHref, pageLocale } from "@/lib/site"
 
 interface PrivacyContent {
   title: string
@@ -123,29 +125,34 @@ const content: Record<string, PrivacyContent> = {
   },
 }
 
-export default async function PrivacyPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ lang?: string }>
-}) {
-  const params = await searchParams
-  const lang = params.lang === "en" ? "en" : "zh"
-  const c = content[lang]
-  const targetLang = lang === "zh" ? "en" : "zh"
+export async function generateMetadata({ searchParams }: LocalizedPageProps) {
+  const locale = pageLocale("/privacy", (await searchParams).lang)
+  const title = content[locale === "en" ? "en" : "zh"].title
+  const description = locale === "en"
+    ? "Read how Banyan Day handles account details, saved cards and widget data, and how to manage your information."
+    : "了解獨木成林如何處理帳號、收藏與小工具資料，以及如何管理個人資訊。"
+  return pageMetadata("/privacy", locale, `${title} · ${brand[locale]}`, description)
+}
+
+export default async function PrivacyPage({ searchParams }: LocalizedPageProps) {
+  const locale = pageLocale("/privacy", (await searchParams).lang)
+  const c = content[locale === "en" ? "en" : "zh"]
+  const targetLang = locale === "en" ? "zh-Hant" : "en"
 
   return (
-    <main className="min-h-screen bg-[#0C0C0E] py-20 px-6">
+    <main lang={locale} className="min-h-screen bg-[#0C0C0E] py-20 px-6">
       {/* Language switcher */}
-      <Link
-        href={`/privacy?lang=${targetLang}`}
+      <a
+        href={pageHref("/privacy", targetLang)}
+        hrefLang={targetLang}
         className="fixed top-6 right-6 z-50 px-4 py-2 bg-[rgba(20,20,22,0.8)] backdrop-blur-sm border border-[rgba(245,242,236,0.15)] rounded-full text-[#F5F2EC] font-sans text-sm hover:border-[#81C784] hover:text-[#81C784] transition-colors"
       >
         {c.langSwitch}
-      </Link>
+      </a>
 
       <div className="max-w-3xl mx-auto">
         <Link
-          href={`/?lang=${lang}`}
+          href={pageHref("/", locale)}
           className="inline-flex items-center gap-2 text-[#81C784] font-sans text-sm mb-12 hover:opacity-80 transition-opacity"
         >
           <span>←</span>

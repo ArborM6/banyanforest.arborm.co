@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
+import { headers } from 'next/headers'
+import { siteOrigin } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: '独木成林 - 让每一天都值得记录',
-  description: '每天 3-4 张文化卡片推送，感性艺术、人文知识、当下连接、随机惊喜。用户每坚持一天就长出一片"芽"，最终成为一座私人森林。',
+  metadataBase: new URL(siteOrigin),
   icons: {
     icon: [
       {
@@ -20,13 +21,14 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const lang = (await headers()).get('x-site-language') || 'zh-Hant'
   return (
-    <html lang="zh-CN" className="bg-[#0C0C0E]">
+    <html lang={lang} className="bg-[#0C0C0E]">
       <body className="font-sans antialiased bg-[#0C0C0E] text-[#F5F2EC]">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

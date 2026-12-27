@@ -148,3 +148,11 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(129, 199, 132, 0.5);
 }
+
+/* Scroll animations must leave the server-rendered content readable without JS. */
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

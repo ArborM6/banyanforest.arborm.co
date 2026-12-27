@@ -1,39 +1,27 @@
-import type { Metadata } from "next"
+import { pageMetadata, type LocalizedPageProps } from "@/lib/seo"
+import { pageHref, pageLocale } from "@/lib/site"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, Droplets, Leaf, Mail, Sprout } from "lucide-react"
-import { annualSubscription, appStoreUrl, refundPolicyUrl, webAppUrl, webSubscriptionUrl } from "@/lib/subscription"
+import { annualSubscription, appStoreUrl, webAppUrl, webSubscriptionUrl } from "@/lib/subscription"
 import { PricingArtworkSlideshow } from "./artwork-slideshow"
 import { pricingContent } from "./content"
 
-type PageProps = { searchParams: Promise<{ lang?: string }> }
-
-export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const { lang } = await searchParams
-  const t = pricingContent[lang === "en" ? "en" : "zh"]
-
-  return {
-    title: t.metaTitle,
-    description: t.metaDescription,
-    alternates: {
-      canonical: "https://banyanforest.arborm.co/pricing",
-      languages: {
-        "zh-Hant": "https://banyanforest.arborm.co/pricing",
-        en: "https://banyanforest.arborm.co/pricing?lang=en",
-      },
-    },
-  }
+export async function generateMetadata({ searchParams }: LocalizedPageProps) {
+  const locale = pageLocale("/pricing", (await searchParams).lang)
+  const t = pricingContent[locale === "en" ? "en" : "zh"]
+  return pageMetadata("/pricing", locale, t.metaTitle, t.metaDescription)
 }
 
 const focusStyle = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#81C784]"
 const mutedLink = `text-sm text-[#B5B3B0] transition-colors hover:text-[#81C784] ${focusStyle}`
 
-export default async function PricingPage({ searchParams }: PageProps) {
-  const params = await searchParams
-  const lang = params.lang === "en" ? "en" : "zh"
+export default async function PricingPage({ searchParams }: LocalizedPageProps) {
+  const locale = pageLocale("/pricing", (await searchParams).lang)
+  const lang = locale === "en" ? "en" : "zh"
   const t = pricingContent[lang]
-  const homeHref = `/?lang=${lang}`
-  const refundHref = refundPolicyUrl(lang)
+  const homeHref = pageHref("/", locale)
+  const refundHref = pageHref("/refund", locale)
   const price = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: annualSubscription.currency,
@@ -70,13 +58,13 @@ export default async function PricingPage({ searchParams }: PageProps) {
               {t.home}
             </Link>
             <span aria-current="page" className="text-xs text-[#81C784] sm:text-sm">{t.pageTitle}</span>
-            <Link
-              href={`/pricing?lang=${lang === "zh" ? "en" : "zh"}`}
+            <a
+              href={pageHref("/pricing", lang === "zh" ? "en" : "zh-Hant")}
               hrefLang={lang === "zh" ? "en" : "zh-Hant"}
               className={`rounded-full border border-white/15 px-3.5 py-1.5 text-xs transition-colors hover:border-[#81C784] hover:text-[#81C784] ${focusStyle}`}
             >
               {t.language}
-            </Link>
+            </a>
           </div>
         </nav>
       </header>
@@ -279,8 +267,8 @@ export default async function PricingPage({ searchParams }: PageProps) {
               {t.brand}
             </Link>
             <nav aria-label={lang === "zh" ? "政策與條款" : "Policies and terms"} className="flex flex-wrap gap-x-6 gap-y-3">
-              <Link href={`/privacy?lang=${lang}`} className={mutedLink}>{t.privacy}</Link>
-              <Link href={`/terms?lang=${lang}`} className={mutedLink}>{t.terms}</Link>
+              <Link href={pageHref("/privacy", locale)} className={mutedLink}>{t.privacy}</Link>
+              <Link href={pageHref("/terms", locale)} className={mutedLink}>{t.terms}</Link>
               <Link href={refundHref} className={mutedLink}>{t.refund}</Link>
             </nav>
           </div>

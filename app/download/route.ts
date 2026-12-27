@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
-
-const DOWNLOAD_URL = "https://apps.apple.com/app/%E7%8D%A8%E6%9C%A8%E6%88%90%E6%9E%97/id6760972773"
+import { appStoreUrl } from "@/lib/subscription"
 
 export function GET() {
-  return NextResponse.redirect(DOWNLOAD_URL, 302)
+  return NextResponse.redirect(appStoreUrl, 302)
 }
