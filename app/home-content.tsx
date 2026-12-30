@@ -361,6 +361,11 @@ function Header({ lang }: { lang: Lang }) {
 // Hero Section
 function HeroSection({ lang }: { lang: Lang }) {
   const t = i18n[lang].hero
+  const promo = {
+    "zh-Hans": "/videos/banyanday-promo",
+    "zh-Hant": "/videos/banyanday-promo-zh-hant",
+    en: "/videos/banyanday-promo-en",
+  }[lang]
 
   return (
     <section id="top" className="min-h-svh flex flex-col items-center px-4 pt-20 pb-6 sm:px-6 sm:pt-24">
@@ -370,8 +375,9 @@ function HeroSection({ lang }: { lang: Lang }) {
         controls
         playsInline
         preload="none"
-        poster="/videos/banyanday-promo.jpg"
-        src="/videos/banyanday-promo.mp4"
+        key={promo}
+        poster={`${promo}.jpg`}
+        src={`${promo}.mp4`}
       />
 
       <div className="mt-10 w-full max-w-[24rem] sm:mt-14">
