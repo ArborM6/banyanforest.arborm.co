@@ -45,6 +45,21 @@ const i18n = {
           title: "时间，人在世间为客",
           description: "世界各地曾经发生过的——那些闪闪发光的日子，和闪闪发光的人。",
         },
+        {
+          preview: "roots" as const,
+          title: "标签，找回那幅画",
+          description: "在「年轮」里打开「根系」，按七个标签回看卡片。点「艺术」看画，点「知识」看星空。",
+        },
+        {
+          preview: "lucky" as const,
+          title: "重逢，每天一支幸运签",
+          description: "轻点「根系」里的「幸运」，从收到过的卡片中抽一张。当天再翻开，还是这一张。",
+        },
+        {
+          preview: "share" as const,
+          title: "分享，寄给想起的人",
+          description: "看见一片晚霞，忽然想起一个人。轻点分享，把画和故事存成图片，或复制卡片链接。",
+        },
       ],
     },
     slot: {
@@ -131,6 +146,21 @@ const i18n = {
         {
           title: "時間，人在世間為客",
           description: "世界各地曾經發生過的 —— 那些閃閃發光的日子，和閃閃發光的人。",
+        },
+        {
+          preview: "roots" as const,
+          title: "標籤，找回那幅畫",
+          description: "在「年輪」裡打開「根系」，按七個標籤回看卡片。點「藝術」看畫，點「知識」看星空。",
+        },
+        {
+          preview: "lucky" as const,
+          title: "重逢，每天一支幸運籤",
+          description: "輕點「根系」裡的「幸運」，從收到過的卡片中抽一張。當天再翻開，還是這一張。",
+        },
+        {
+          preview: "share" as const,
+          title: "分享，寄給想起的人",
+          description: "看見一片晚霞，忽然想起一個人。輕點分享，把畫和故事存成圖片，或複製卡片連結。",
         },
       ],
     },
@@ -221,6 +251,21 @@ const i18n = {
           title: "Time, a guest in this world",
           description:
             "What once happened across the world — those luminous days, and luminous people.",
+        },
+        {
+          preview: "roots" as const,
+          title: "Find a familiar card by tag",
+          description: "Open Roots in Growth Rings to browse past cards by seven tags. Choose Art for paintings or Knowledge for a look at the stars.",
+        },
+        {
+          preview: "lucky" as const,
+          title: "Draw a daily lucky card",
+          description: "Tap Lucky in Roots to rediscover a card you’ve received. Come back later that day and you’ll find the same one.",
+        },
+        {
+          preview: "share" as const,
+          title: "Share a card with a friend",
+          description: "A painted sunset brings a friend to mind. Tap Share to save the painting and its story as one image, or copy the card link.",
         },
       ],
     },
@@ -544,6 +589,30 @@ function WidgetAppIcon({ name, duo = false }: { name: string; duo?: boolean }) {
 }
 
 // What Section
+function CardFeaturePreview({ preview, lang, alt }: {
+  preview: "roots" | "lucky" | "share"
+  lang: Lang
+  alt: string
+}) {
+  const screenLang = lang === "en" ? "en" : "zh"
+  // The store artwork shows Roots and Lucky slightly folded, and Share fully open.
+  const open = preview === "share"
+  const mask = open ? "/images/explore/open.svg" : "/images/explore/folded.svg"
+
+  return (
+    <div className="mx-auto mb-8 flex aspect-[32/27] w-full max-w-[352px] justify-center drop-shadow-2xl transition-transform duration-500 group-hover:-translate-y-1">
+      <Image
+        src={`/images/explore/${preview}-${screenLang}.webp`}
+        alt={alt}
+        width={open ? 984 : 1152}
+        height={open ? 1272 : 972}
+        className="h-full w-auto"
+        style={{ maskImage: `url(${mask})`, maskSize: "100% 100%" }}
+      />
+    </div>
+  )
+}
+
 function WhatSection({ lang }: { lang: Lang }) {
   const t = i18n[lang].what
   const images = [
@@ -564,15 +633,19 @@ function WhatSection({ lang }: { lang: Lang }) {
         >
           {t.cards.map((card, index) => (
             <motion.div key={index} data-reveal variants={fadeInUp} transition={{ duration: 0.8 }} className="group">
-              <PhoneFrame className="mb-8 transition-transform duration-500 group-hover:-translate-y-1">
-                <Image
-                  src={images[index]}
-                  alt={card.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                  sizes="240px"
-                />
-              </PhoneFrame>
+              {card.preview ? (
+                <CardFeaturePreview preview={card.preview} lang={lang} alt={card.title} />
+              ) : (
+                <PhoneFrame className="mb-8 transition-transform duration-500 group-hover:-translate-y-1">
+                  <Image
+                    src={images[index]}
+                    alt={card.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    sizes="240px"
+                  />
+                </PhoneFrame>
+              )}
               <h3 className="font-serif text-xl mb-4 text-[#F5F2EC]">{card.title}</h3>
               <p className="text-[rgba(245,242,236,0.6)] font-serif leading-relaxed">{card.description}</p>
             </motion.div>
